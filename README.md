@@ -1,4 +1,7 @@
-# <img src="docs/MARS_logo.png" width="45" align="center" /> MARS: Mamba-Augmented Residual Structures for Multivariate Time Series Anomaly Detection
+<div align="center">
+  <img src="docs/MARS_logo.png" width="95" />
+  <h1>MARS: Mamba-Augmented Residual Structures for Multivariate Time Series Anomaly Detection</h1>
+</div>
 
 **This code is the official PyTorch implementation of our AAAI'27 paper: Lost in the Deep? Rescuing Spatio-Temporal Anomalies with Mamba Residuals.**
 
