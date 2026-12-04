@@ -1,137 +1,112 @@
+# <img src="docs/MARS_logo.png" width="45" align="center" /> MARS: Mamba-Augmented Residual Structures for Multivariate Time Series Anomaly Detection
+
+**This code is the official PyTorch implementation of our AAAI'27 paper: Lost in the Deep? Rescuing Spatio-Temporal Anomalies with Mamba Residuals.**
+
+[![AAAI](https://img.shields.io/badge/AAAI'27-MARS-orange)](https://aaai.org/) [![Python](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org/) [![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-blue)](https://pytorch.org/) ![Stars](https://img.shields.io/github/stars/GODPG/MARS-MTSAD)
+
+If you find this project helpful, please don't forget to give it a ⭐ Star to show your support. Thank you!
+
+🚩 **News (2026.12)** MARS has been accepted by AAAI 2027 (Main Technical Track).
+
+## Introduction
+
+**MARS** is a multivariate time series anomaly detection framework based on Mamba-Augmented Residual Structures.
+
 <div align="center">
-
-# 🪐 MARS
-
-### Mamba-Augmented Residual Structures for Multivariate Time Series Anomaly Detection
-
-**Accepted to AAAI 2027 · Main Technical Track**
-
-[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-6C63FF.svg)](https://aaai.org/)
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
-<p align="center">
-  Zhihao Pei<sup>1</sup>, Guiling Li<sup>1*</sup>, Senzhang Wang<sup>2</sup>, Linquan Yang<sup>1</sup><br>
-  <sup>1</sup>China University of Geosciences (Wuhan) &nbsp;&nbsp; <sup>2</sup>Central South University
-</p>
-
-[📄 Paper (Coming Soon)](#) · [Overview](#overview) · [Installation](#installation) · [Quick Start](#quick-start) · [Data Preparation](#data-preparation) · [Repository Structure](#repository-structure) · [Acknowledgements](#acknowledgements)
-
+    <img src="docs/overview.png" alt="MARS Overview" width="85%" />
 </div>
 
----
+## Quickstart
 
-## 🔥 News
+### Installation
 
-- **[2026.12]** 🎉 Our paper **MARS** has been accepted to the **AAAI 2027 Main Technical Track**!
-- **[2026.12]** 🚀 The official codebase is now publicly released.
+Given a Python environment (**note**: Linux or Windows WSL2 with NVIDIA GPU / CUDA support is required for Mamba's custom CUDA kernels; Python `>= 3.9` is recommended), install the dependencies with:
 
-## Overview
-
-**MARS** is the official implementation accompanying **“MARS: Mamba-Augmented Residual Structures for Multivariate Time Series Anomaly Detection,”** accepted to the **AAAI 2027 Main Technical Track**.
-
-This repository provides the model implementation, configuration files, and scripts for running the multivariate time series anomaly detection evaluation pipeline.
-
-> **Naming note:** Some implementation files and directories retain the name `MASTER`. These paths refer to the MARS implementation; please use the commands below as written.
-
-## Installation
-
-### Requirements
-
-| Component            | Requirement                                                             |
-| :------------------- | :---------------------------------------------------------------------- |
-| **Operating system** | Linux recommended; Windows users can use WSL2                           |
-| **Python**           | 3.9 or later (the example below uses Python 3.9)                        |
-| **Hardware**         | NVIDIA GPU with CUDA support (required for Mamba's custom CUDA kernels) |
-| **Dependencies**     | Listed in `requirements.txt`                                            |
-
-### Set up the environment
-
-Clone the repository and open a terminal in its root directory. A dedicated Conda environment is recommended:
-
-```bash
+```shell
 conda create -n mars_env python=3.9 -y
 conda activate mars_env
 pip install -r requirements.txt
 ```
 
-Ensure that your CUDA environment is compatible with the installed PyTorch and Mamba dependencies. If installation fails, check the package error messages and CUDA configuration before running the evaluation.
+### Data preparation
 
-## Data Preparation
+Due to GitHub's file size limitations, the raw datasets are not bundled in this repository. Please prepare the benchmark datasets (following the format of `DETECT_META.csv` and [TAB](https://github.com/decisionintelligence/TAB)) and place them under `./dataset/anomaly_detect/data/`. _(Direct download links will be updated soon.)_
 
-Due to GitHub's file size limitations, the raw dataset directory (`dataset/anomaly_detect/data/`) is **not** bundled in this repository.
+### Train and evaluate model
 
-| Resource                                   | Availability                               |
-| :----------------------------------------- | :----------------------------------------- |
-| MARS implementation and evaluation scripts | Included                                   |
-| Dataset metadata (`DETECT_META.csv`)       | Included                                   |
-| Benchmark datasets                         | Not bundled (download links coming soon)   |
-| Pre-trained checkpoints                    | Coming soon                                |
+- To see the model implementation of MARS, click [here](./ts_benchmark/baselines/self_impl/MASTER/MASTER_model.py) _(note: internal implementation files retain the directory/file name `MASTER`)_.
+- Configuration and execution scripts are provided under `./config` and `./scripts/multivariate/score`. You can run the evaluation pipeline from the repository root with:
 
-To run the evaluation pipeline, please create the `dataset/anomaly_detect/data/` directory locally and place the prepared benchmark datasets inside it following the format expected by the data loader. Relevant files for dataset configuration and loading:
-
-- `dataset/anomaly_detect/DETECT_META.csv` — dataset metadata
-- `ts_benchmark/data/dataset.py` — data preprocessing and loading
-- `config/unfixed_detect_score_multi_config.json` — evaluation configuration
-
-## Quick Start
-
-After placing the datasets under `dataset/anomaly_detect/data/`, run the provided evaluation script **from the repository root** (`MARS/`):
-
-```bash
+```shell
 bash scripts/multivariate/score/MASTER.sh
 ```
 
-Before running, you can inspect or adjust the dataset paths and runtime settings in:
+## Datasets
 
-- `scripts/multivariate/score/MASTER.sh`
-- `config/unfixed_detect_score_multi_config.json`
+We evaluate **MARS** on seven widely used multivariate time series anomaly detection benchmarks. Detailed statistics are summarized below:
 
-> Invoking the script with `bash` does not require adding executable permissions.
+| Dataset     | Source Domain     | Features | Anomaly Ratio (%) | Avg Total Length | Avg Test Length | Brief Description                                                                                |
+| :---------- | :---------------- | :------: | :---------------: | :--------------: | :-------------: | :----------------------------------------------------------------------------------------------- |
+| **MSL**     | Spacecraft        |    55    |       5.88        |     132,046      |     73,729      | Telemetry logs and incident reports capturing the operational states of the Curiosity rover.     |
+| **PSM**     | Server Machine    |    25    |       11.07       |     220,322      |     87,841      | Internal server metrics and health statuses aggregated from multiple eBay application nodes.     |
+| **SWaT**    | Water Treatment   |    51    |       5.78        |     944,919      |     449,919     | Multimodal sensor data collected from a continuously operating physical water treatment testbed. |
+| **SMD**     | Server Machine    |    38    |       2.08        |    1,416,825     |     708,420     | Comprehensive resource utilization logs gathered from 28 distributed computing clusters.         |
+| **SMAP**    | Spacecraft        |    25    |       9.72        |     562,800      |     427,617     | Satellite telemetry data providing continuous operational metrics from the SMAP mission.         |
+| **CalIt2**  | Visitor Flow Rate |    2     |       4.09        |      5,040       |      2,520      | Time series records tracking human foot traffic at building entrances over 15 days.              |
+| **Genesis** | Machinery         |    18    |       0.31        |      16,220      |     12,616      | Sensor readings and control actuations derived from a cyber-physical production facility.        |
 
-## Repository Structure
+## Results
 
-| Path                                                      | Purpose                                                          |
-| :-------------------------------------------------------- | :--------------------------------------------------------------- |
-| `config/unfixed_detect_score_multi_config.json`           | Evaluation configuration                                         |
-| `dataset/anomaly_detect/DETECT_META.csv`                  | Dataset metadata                                                 |
-| `scripts/run_benchmark.py`                                | Benchmark entry point                                            |
-| `scripts/multivariate/score/MASTER.sh`                    | MARS execution script                                            |
-| `ts_benchmark/pipeline.py`                                | Benchmark pipeline                                               |
-| `ts_benchmark/recording.py`                               | Run recording                                                    |
-| `ts_benchmark/baselines/self_impl/MASTER/MASTER.py`       | MARS benchmark integration                                       |
-| `ts_benchmark/baselines/self_impl/MASTER/MASTER_model.py` | Model implementation                                             |
-| `ts_benchmark/data/`                                      | Data preprocessing and loading                                   |
-| `ts_benchmark/evaluation/`                                | Evaluation logic, metrics, and strategies                        |
-| `ts_benchmark/models/`                                    | Model loading                                                    |
-| `ts_benchmark/report/`                                    | Result export                                                    |
-| `ts_benchmark/utils/`                                     | Shared utilities and parallel execution support                  |
-| `requirements.txt`                                        | Python dependencies                                              |
+### Model Efficiency
+
+MARS achieves the highest AUC-ROC with the fewest parameters compared to state-of-the-art baselines:
+
+<div align="center">
+    <img src="docs/parameters.png" alt="Model Efficiency Comparison" width="50%" />
+</div>
+
+### Full Experimental Results (All 6 Metrics)
+
+Due to page limitations in the main paper, we provide the complete experimental results across all six evaluation metrics below. Click to collapse or expand:
+
+<details open>
+<summary><b>📊 Full Results (AUC-ROC, R-AUC-ROC, VUS-ROC, AUC-PR, R-AUC-PR, VUS-PR)</b></summary>
+
+#### ROC-Based Metrics (AUC-ROC, R-AUC-ROC, VUS-ROC)
+
+<div align="center">
+    <img src="docs/Table1.png" alt="ROC-Based Metrics Results" width="100%" />
+</div>
+
+#### PR-Based Metrics (AUC-PR, R-AUC-PR, VUS-PR)
+
+<div align="center">
+    <img src="docs/Table2.png" alt="PR-Based Metrics Results" width="100%" />
+</div>
+
+</details>
 
 ## Acknowledgements
 
-Our evaluation framework and a substantial portion of the codebase (`ts_benchmark`) are built upon the official implementation of **CATCH** (*Channel-Aware Multivariate Time Series Anomaly Detection via Frequency Patching*, ICLR). We sincerely thank the authors of CATCH for open-sourcing their excellent benchmark framework and code.
+Our evaluation framework (`ts_benchmark`) is built upon [CATCH](https://github.com/decisionintelligence/CATCH) (ICLR 2025) and [TAB](https://github.com/decisionintelligence/TAB) (PVLDB 2025). We sincerely thank the authors for open-sourcing their excellent benchmark framework and codebase.
 
 <!-- ## Citation
 
-If you find this work or codebase useful in your research, please consider citing our paper and giving this repo a ⭐:
+If you find this repo useful, please cite our paper:
 
 ```bibtex
 @inproceedings{pei2027mars,
-  title     = {MARS: Mamba-Augmented Residual Structures for Multivariate Time Series Anomaly Detection},
+  title     = {{MARS}: Mamba-Augmented Residual Structures for Multivariate Time Series Anomaly Detection},
   author    = {Pei, Zhihao and Li, Guiling and Wang, Senzhang and Yang, Linquan},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
   year      = {2027}
 }
 ``` -->
 
-## Questions and Contact
+## Contact
 
-For implementation questions or reproducibility issues, please open a GitHub issue in this repository (including the command you ran, configuration, environment details, and full error message), or contact us at `zhihaopei@cug.edu.cn`.
+If you have any questions or suggestions, feel free to contact:
 
----
+- Zhihao Pei (`zhihaopei@cug.edu.cn`)
 
-<div align="center">
-Thank you for your interest in MARS.
-</div>
+Or open an issue in this repository.
