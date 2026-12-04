@@ -16,7 +16,7 @@
   <sup>1</sup>China University of Geosciences (Wuhan) &nbsp;&nbsp; <sup>2</sup>Central South University
 </p>
 
-[📄 Paper (Coming Soon)](#) · [Overview](#overview) · [Installation](#installation) · [Quick Start](#quick-start) · [Data and Checkpoints](#data-and-checkpoints) · [Repository Structure](#repository-structure) · [Citation](#citation)
+[📄 Paper (Coming Soon)](#) · [Overview](#overview) · [Installation](#installation) · [Quick Start](#quick-start) · [Data Preparation](#data-preparation) · [Repository Structure](#repository-structure) · [Acknowledgements](#acknowledgements)
 
 </div>
 
@@ -58,58 +58,60 @@ pip install -r requirements.txt
 
 Ensure that your CUDA environment is compatible with the installed PyTorch and Mamba dependencies. If installation fails, check the package error messages and CUDA configuration before running the evaluation.
 
+## Data Preparation
+
+Due to GitHub's file size limitations, the raw dataset directory (`dataset/anomaly_detect/data/`) is **not** bundled in this repository.
+
+| Resource                                   | Availability                               |
+| :----------------------------------------- | :----------------------------------------- |
+| MARS implementation and evaluation scripts | Included                                   |
+| Dataset metadata (`DETECT_META.csv`)       | Included                                   |
+| Benchmark datasets                         | Not bundled (download links coming soon)   |
+| Pre-trained checkpoints                    | Coming soon                                |
+
+To run the evaluation pipeline, please create the `dataset/anomaly_detect/data/` directory locally and place the prepared benchmark datasets inside it following the format expected by the data loader. Relevant files for dataset configuration and loading:
+
+- `dataset/anomaly_detect/DETECT_META.csv` — dataset metadata
+- `ts_benchmark/data/dataset.py` — data preprocessing and loading
+- `config/unfixed_detect_score_multi_config.json` — evaluation configuration
+
 ## Quick Start
 
-Run the provided evaluation script **from the repository root** (`MARS/`):
+After placing the datasets under `dataset/anomaly_detect/data/`, run the provided evaluation script **from the repository root** (`MARS/`):
 
 ```bash
 bash scripts/multivariate/score/MASTER.sh
 ```
 
-The supplied example uses the **MSL dataset**, included under `dataset/`. Before running, you can inspect or adjust the dataset paths and runtime settings in:
+Before running, you can inspect or adjust the dataset paths and runtime settings in:
 
 - `scripts/multivariate/score/MASTER.sh`
 - `config/unfixed_detect_score_multi_config.json`
 
 > Invoking the script with `bash` does not require adding executable permissions.
 
-## Data and Checkpoints
-
-The repository includes **MSL data** so you can verify the evaluation pipeline immediately.
-
-| Resource                                   | Availability                |
-| :----------------------------------------- | :-------------------------- |
-| MARS implementation and evaluation scripts | Included                    |
-| MSL example data                           | Included                    |
-| Full benchmark datasets                    | [Coming Soon / Add Link](#) |
-| Pre-trained checkpoints                    | [Coming Soon / Add Link](#) |
-
-To evaluate on additional datasets, prepare the data in the format expected by the loader and update the relevant paths and metadata:
-
-- `dataset/anomaly_detect/data/` — time series data
-- `dataset/anomaly_detect/DETECT_META.csv` — dataset metadata
-- `ts_benchmark/data/dataset.py` — data preprocessing and loading
-- `config/unfixed_detect_score_multi_config.json` — evaluation configuration
-
 ## Repository Structure
 
-| Path                                                      | Purpose                                         |
-| :-------------------------------------------------------- | :---------------------------------------------- |
-| `config/unfixed_detect_score_multi_config.json`           | Evaluation configuration                        |
-| `dataset/anomaly_detect/data/`                            | Time series data                                |
-| `dataset/anomaly_detect/DETECT_META.csv`                  | Dataset metadata                                |
-| `scripts/run_benchmark.py`                                | Benchmark entry point                           |
-| `scripts/multivariate/score/MASTER.sh`                    | MARS execution script                           |
-| `ts_benchmark/pipeline.py`                                | Benchmark pipeline                              |
-| `ts_benchmark/recording.py`                               | Run recording                                   |
-| `ts_benchmark/baselines/self_impl/MASTER/MASTER.py`       | MARS benchmark integration                      |
-| `ts_benchmark/baselines/self_impl/MASTER/MASTER_model.py` | Model implementation                            |
-| `ts_benchmark/data/`                                      | Data preprocessing and loading                  |
-| `ts_benchmark/evaluation/`                                | Evaluation logic, metrics, and strategies       |
-| `ts_benchmark/models/`                                    | Model loading                                   |
-| `ts_benchmark/report/`                                    | Result export                                   |
-| `ts_benchmark/utils/`                                     | Shared utilities and parallel execution support |
-| `requirements.txt`                                        | Python dependencies                             |
+| Path                                                      | Purpose                                                          |
+| :-------------------------------------------------------- | :--------------------------------------------------------------- |
+| `config/unfixed_detect_score_multi_config.json`           | Evaluation configuration                                         |
+| `dataset/anomaly_detect/DETECT_META.csv`                  | Dataset metadata                                                 |
+| `scripts/run_benchmark.py`                                | Benchmark entry point                                            |
+| `scripts/multivariate/score/MASTER.sh`                    | MARS execution script                                            |
+| `ts_benchmark/pipeline.py`                                | Benchmark pipeline                                               |
+| `ts_benchmark/recording.py`                               | Run recording                                                    |
+| `ts_benchmark/baselines/self_impl/MASTER/MASTER.py`       | MARS benchmark integration                                       |
+| `ts_benchmark/baselines/self_impl/MASTER/MASTER_model.py` | Model implementation                                             |
+| `ts_benchmark/data/`                                      | Data preprocessing and loading                                   |
+| `ts_benchmark/evaluation/`                                | Evaluation logic, metrics, and strategies                        |
+| `ts_benchmark/models/`                                    | Model loading                                                    |
+| `ts_benchmark/report/`                                    | Result export                                                    |
+| `ts_benchmark/utils/`                                     | Shared utilities and parallel execution support                  |
+| `requirements.txt`                                        | Python dependencies                                              |
+
+## Acknowledgements
+
+Our evaluation framework and a substantial portion of the codebase (`ts_benchmark`) are built upon the official implementation of **CATCH** (*Channel-Aware Multivariate Time Series Anomaly Detection via Frequency Patching*, ICLR). We sincerely thank the authors of CATCH for open-sourcing their excellent benchmark framework and code.
 
 <!-- ## Citation
 
