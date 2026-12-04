@@ -1,0 +1,4 @@
+{
+  "MSL": "sensor data from a manufacturing plant with one minute sample rate.",
+  "PSM": "power system measurements from electrical grids with one second sample rate."
+}

@@ -1,0 +1,2 @@
+file_name,trend,seasonal,stationary,pattern,shifting,dataset_name,train_lens,test_lens,time_steps,if_univariate,size,type_value,anomaly_rate
+MSL.csv,,,,,,MSL,58317,73729,132046,FALSE,large,,0.058812838
