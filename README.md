@@ -70,7 +70,7 @@ MARS achieves the highest AUC-ROC with the fewest parameters compared to state-o
 
 ### Full Experimental Results (All 6 Metrics)
 
-Due to page limitations in the main paper, we provide the complete experimental results across all six evaluation metrics below. Click to collapse or expand:
+Due to page limitations in the main paper, we provide the complete experimental results across all six evaluation metrics below.
 
 <details open>
 <summary><b>📊 Full Results (AUC-ROC, R-AUC-ROC, VUS-ROC, AUC-PR, R-AUC-PR, VUS-PR)</b></summary>
