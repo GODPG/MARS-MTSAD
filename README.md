@@ -13,7 +13,7 @@ If you find this project helpful, please don't forget to give it a ⭐ Star to s
 **MARS** is a multivariate time series anomaly detection framework based on Mamba-Augmented Residual Structures.
 
 <div align="center">
-    <img src="docs/overview.png" alt="MARS Overview" width="85%" />
+    <img src="docs/overview.png" alt="MARS Overview" width="95%" />
 </div>
 
 ## Quickstart
@@ -62,7 +62,7 @@ We evaluate **MARS** on seven widely used multivariate time series anomaly detec
 MARS achieves the highest AUC-ROC with the fewest parameters compared to state-of-the-art baselines:
 
 <div align="center">
-    <img src="docs/parameters.png" alt="Model Efficiency Comparison" width="50%" />
+    <img src="docs/parameters.png" alt="Model Efficiency Comparison" width="60%" />
 </div>
 
 ### Full Experimental Results (All 6 Metrics)
