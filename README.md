@@ -41,7 +41,7 @@ Due to GitHub's file size limitations, the raw datasets are not bundled in this 
 - Configuration and execution scripts are provided under `./config` and `./scripts/multivariate/score`. You can run the evaluation pipeline from the repository root with:
 
 ```shell
-bash scripts/multivariate/score/MASTER.sh
+bash scripts/multivariate/score/MARS.sh
 ```
 
 ## Datasets
