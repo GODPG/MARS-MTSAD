@@ -37,7 +37,7 @@ Due to GitHub's file size limitations, the raw datasets are not bundled in this 
 
 ### Train and evaluate model
 
-- To see the model implementation of MARS, click [here](./ts_benchmark/baselines/self_impl/MASTER/MASTER_model.py) _(note: internal implementation files retain the directory/file name `MASTER`)_.
+- To see the model implementation of MARS, click [here](./ts_benchmark/baselines/self_impl/MARS/MARS_model.py).
 - Configuration and execution scripts are provided under `./config` and `./scripts/multivariate/score`. You can run the evaluation pipeline from the repository root with:
 
 ```shell
